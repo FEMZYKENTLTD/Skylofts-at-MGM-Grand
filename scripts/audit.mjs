@@ -145,6 +145,19 @@ for (const meta of ROUTES_META) {
   }
 
 
+  /* Within one view, two <img> elements should not show the same frame. The
+     Introduction deliberately offers a portrait and a landscape crop of the
+     same subject, one per breakpoint — those are different frames and must not
+     be conflated. So compare full src paths, not frame names. */
+  const sources = [...document.querySelectorAll('img')]
+    .map((img) => img.getAttribute('src') ?? '')
+    .filter((src) => src.startsWith('/images/'));
+  const repeated = new Map();
+  for (const src of sources) repeated.set(src, (repeated.get(src) ?? 0) + 1);
+  for (const [src, count] of repeated) {
+    if (count > 1) fail(meta.path, `the same photograph is rendered ${count}× on one page: ${src}`);
+  }
+
   /* Every form control needs an accessible name, and any control marked
      aria-invalid must point at the message that explains why. */
   const controls = [...document.querySelectorAll('input:not([type="hidden"]), select, textarea')];

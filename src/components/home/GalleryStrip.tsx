@@ -8,14 +8,14 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const FRAMES: { image: ImageKey; caption: string; className: string; sizes: string }[] = [
   {
-    image: 'loft-living',
-    caption: 'The living level',
+    image: 'loft-atrium-wide',
+    caption: 'The double-height volume',
     className: 'col-span-2 aspect-[16/10] lg:col-span-7',
     sizes: '(min-width: 1024px) 56vw, 100vw',
   },
   {
-    image: 'loft-stair',
-    caption: 'Private staircase',
+    image: 'loft-media',
+    caption: 'The media room',
     className: 'col-span-1 aspect-[3/4] lg:col-span-5',
     sizes: '(min-width: 1024px) 34vw, 46vw',
   },

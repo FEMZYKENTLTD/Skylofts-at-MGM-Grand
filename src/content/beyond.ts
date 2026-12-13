@@ -45,7 +45,7 @@ export const BEYOND: BeyondItem[] = [
       'Entertainment takes centre stage at MGM Grand, which describes itself as the place to see the biggest names in the business.',
     href: 'https://mgmgrand.mgmresorts.com/en/entertainment.html',
     linkLabel: 'Entertainment at MGM Grand',
-    image: 'tower-exterior',
+    image: 'tower-portrait',
   },
   {
     id: 'amenities',

@@ -18,7 +18,7 @@ export default function Lofts() {
     <>
       <PageHero
         eyebrow="The residences"
-        image="loft-atrium"
+        image="loft-atrium-wide"
         title={
           <>
             Every loft is a house{' '}

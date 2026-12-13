@@ -19,8 +19,8 @@ export type Photo = {
 export const PHOTOS: Photo[] = [
   {
     id: 'atrium',
-    image: 'loft-atrium',
-    caption: 'Looking down from the mezzanine',
+    image: 'lounge-dark',
+    caption: 'The living level after dark',
     collection: 'residences',
     span: 'tall',
   },
@@ -67,13 +67,6 @@ export const PHOTOS: Photo[] = [
     image: 'bedroom-double',
     caption: 'A queen bedroom at dusk',
     collection: 'residences',
-  },
-  {
-    id: 'lounge-dark',
-    image: 'lounge-dark',
-    caption: 'The living level after dark',
-    collection: 'residences',
-    span: 'wide',
   },
   {
     id: 'bath-spa',

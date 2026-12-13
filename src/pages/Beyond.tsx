@@ -125,7 +125,7 @@ export default function Beyond() {
         eyebrow="Gallery"
         title="The residences, in their own light."
         body="Interiors, baths, the tower and the Strip it rises above — select any frame to view it full-size."
-        image="bath-spa"
+        image="lounge-dark"
       />
     </>
   );

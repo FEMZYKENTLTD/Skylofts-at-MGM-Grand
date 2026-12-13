@@ -13,8 +13,9 @@ export function LoftPreview() {
             eyebrow="The residences"
             title={
               <>
-                Three lofts.
-                <br className="hidden sm:block" /> One idea of space.
+                Three lofts.{' '}
+                <br className="hidden sm:block" />
+                One idea of space.
               </>
             }
             body="Every SKYLOFTS residence is two storeys, defined by its glass, its staircase and its own front door to the city."

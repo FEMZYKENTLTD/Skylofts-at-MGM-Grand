@@ -223,7 +223,7 @@ export default function LoftDetail() {
         eyebrow="The Stay"
         title="What comes with the residence."
         body="Private check-in, a 24-hour butler, concierge before arrival and the full in-loft amenity list."
-        image="loft-lounge"
+        image="tower-portrait"
       />
     </>
   );

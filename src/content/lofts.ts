@@ -69,7 +69,7 @@ export const LOFTS: Loft[] = [
       'A 24-hour personal butler and concierge are part of the stay, alongside private check-in and access to the SKYLOFTS lounge.',
     ],
     gallery: ['loft-living', 'bedroom-king', 'bath-spa', 'loft-stair', 'dining'],
-    cover: 'loft-living-tall',
+    cover: 'loft-atrium',
     amenities: [ROOM_AMENITIES, SERVICE_AMENITIES],
     highlights: ['Two storeys', 'Floor-to-ceiling windows', 'Infinity edge spa tub', '24-hour butler'],
     bookUrl:
@@ -91,8 +91,8 @@ export const LOFTS: Loft[] = [
       'It sleeps up to seven, with a king bed and two queen beds, and keeps the defining SKYLOFTS architecture: a double-height living volume, vaulted ceilings and a wall of glass facing the Strip.',
       'The residence includes luxury transportation to and from the airport, a 24-hour butler, and the full in-loft amenity list shared by all three lofts.',
     ],
-    gallery: ['loft-atrium', 'loft-lounge', 'bedroom-double', 'dining', 'loft-media'],
-    cover: 'loft-atrium-wide',
+    gallery: ['loft-living-wide', 'loft-lounge', 'bedroom-double', 'dining', 'loft-media'],
+    cover: 'loft-living-tall',
     amenities: [
       ROOM_AMENITIES,
       { ...SERVICE_AMENITIES, items: [...SERVICE_AMENITIES.items, 'Luxury transportation to and from the airport'] },
@@ -118,7 +118,7 @@ export const LOFTS: Loft[] = [
       'Reservations for the Three Bedroom Loft are handled personally by a Luxury Reservations Specialist, and the stay includes luxury transportation to and from the airport.',
     ],
     gallery: ['loft-atrium-wide', 'loft-living', 'bedroom-king', 'bedroom-double', 'dining'],
-    cover: 'loft-atrium-wide',
+    cover: 'bath-tub',
     amenities: [
       ROOM_AMENITIES,
       { ...SERVICE_AMENITIES, items: [...SERVICE_AMENITIES.items, 'Luxury transportation to and from the airport'] },

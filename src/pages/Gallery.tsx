@@ -129,7 +129,7 @@ export default function Gallery() {
         eyebrow="Arrival"
         title="3799 South Las Vegas Boulevard."
         body="Directions, check-in times and the property’s published telephone and email contacts."
-        image="tower-portrait"
+        image="loft-stair-tall"
       />
     </>
   );

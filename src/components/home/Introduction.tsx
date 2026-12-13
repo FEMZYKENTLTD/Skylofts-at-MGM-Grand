@@ -68,7 +68,7 @@ export function Introduction() {
               {/* Genuinely different crops per breakpoint. `display:none` on the
                   <picture> wrapper prevents the hidden one from being fetched. */}
               <Picture
-                image="loft-living-tall"
+                image="loft-stair-tall"
                 sizes="100vw"
                 className="block aspect-[4/5] w-full lg:hidden"
                 imgClassName="h-full w-full object-cover"
@@ -102,7 +102,7 @@ export function Introduction() {
             >
               <div className="overflow-hidden rounded-sm border-4 border-linen-50 shadow-[0_24px_48px_-24px_rgba(11,10,16,0.45)]">
                 <Picture
-                  image="loft-stair-tall"
+                  image="bath-spa-portrait"
                   sizes="(min-width: 1024px) 22vw, 50vw"
                   className="block aspect-[3/4] w-full"
                   imgClassName="h-full w-full object-cover"
