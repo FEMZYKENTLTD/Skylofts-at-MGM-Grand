@@ -12,7 +12,7 @@
     "typecheck": "tsc -b --noEmit false --emitDeclarationOnly false",
     "check": "npm run lint && npm run build",
     "verify": "node scripts/verify-links.mjs",
-    "build:pages": "VITE_BASE=/Skylofts-at-MGM-Grand/ npm run build",
+    "build:pages": "VITE_BASE=/Skylofts-at-MGM-Grand/ VITE_SITE_URL=https://femzykentltd.github.io/Skylofts-at-MGM-Grand npm run build",
     "serve": "node scripts/serve.mjs dist",
     "smoke": "node scripts/smoke.mjs",
     "audit": "npx vite build --config vite.audit.config.ts && node scripts/audit.mjs"

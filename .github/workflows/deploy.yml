@@ -31,10 +31,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Build (base path for project Pages)
+      - name: Build (base path and canonical URL for project Pages)
         run: npm run build:pages
-        env:
-          VITE_SITE_URL: https://femzykentltd.github.io/Skylofts-at-MGM-Grand
 
       - name: Verify routes, links and assets
         run: npm run verify

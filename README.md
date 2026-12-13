@@ -5,6 +5,8 @@ five-star loft hotel occupying the top two floors of MGM Grand on the Las Vegas 
 
 Designed and engineered by **KERIFEM DIGITAL VENTURES** as a private design concept.
 
+**Live:** <https://skylofts-at-mgm-grand.vercel.app> · **Source:** <https://github.com/FEMZYKENTLTD/Skylofts-at-MGM-Grand>
+
 > **Concept notice.** This is an independent design and engineering concept for presentation
 > purposes. It is not operated by, endorsed by, or affiliated with MGM Resorts International.
 > Bookings and enquiries are routed to the property's published channels.
@@ -152,10 +154,14 @@ output in `.audit/`, git-ignored) so the real components execute in JSDOM. It ch
 
 ## 6. Deployment
 
-### Vercel (primary)
+### Vercel (primary — deployed)
 
 `vercel.json` is included. The project is linked to this repository's `main` branch; pushes
-deploy automatically.
+to `main` deploy to production automatically.
+
+- Production URL: <https://skylofts-at-mgm-grand.vercel.app>
+- Project: `kerifem/skylofts-at-mgm-grand`
+- Node 22+ inferred from `.nvmrc`; build `npm run build`, output `dist`
 
 ### GitHub Pages
 
@@ -214,6 +220,9 @@ asset caching and security headers.
 ## 10. Handover
 
 - Repository: `https://github.com/FEMZYKENTLTD/Skylofts-at-MGM-Grand`
+- Live site: `https://skylofts-at-mgm-grand.vercel.app`
+- Canonical base URL: `siteUrl` in `src/content/routes.json` (override per target with
+  `VITE_SITE_URL`, as `npm run build:pages` does)
 - Content edits: `src/content/site.ts`, `lofts.ts`, `stay.ts`, `beyond.ts`, `gallery.ts`
 - Copy/metadata edits: `src/content/routes.json` (titles, descriptions, canonical base URL)
 - Brand tokens: `src/index.css` (`@theme` block); favicon: `public/favicon.svg`

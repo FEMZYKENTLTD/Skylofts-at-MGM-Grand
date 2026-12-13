@@ -27,7 +27,9 @@ const routes = JSON.parse(await readFile(join(root, 'src/content/routes.json'), 
  * previously rewritten — so the bundle tags are always current.
  */
 const template = await readFile(join(dist, 'index.html'), 'utf8');
-const siteUrl = routes.siteUrl.replace(/\/$/, '');
+// VITE_SITE_URL lets each deployment target (GitHub Pages, preview URLs) write
+// its own canonical host without editing the source of truth in routes.json.
+const siteUrl = (process.env.VITE_SITE_URL ?? routes.siteUrl).replace(/\/$/, '');
 
 
 const escape = (value) =>
