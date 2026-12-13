@@ -1,0 +1,13 @@
+{
+  "name": "SKYLOFTS at MGM Grand",
+  "short_name": "SKYLOFTS",
+  "description": "Two-story loft residences on the top two floors of MGM Grand, Las Vegas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#0b0a10",
+  "icons": [
+    { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

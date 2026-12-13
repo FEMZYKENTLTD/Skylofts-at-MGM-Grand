@@ -1,0 +1,8 @@
+node_modules
+dist
+.audit
+image-search
+*.local
+.DS_Store
+.vite
+*.log

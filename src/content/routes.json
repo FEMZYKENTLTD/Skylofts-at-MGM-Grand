@@ -1,0 +1,60 @@
+{
+  "siteUrl": "https://skylofts-at-mgm-grand.vercel.app",
+  "routes": [
+    {
+      "path": "/",
+      "title": "SKYLOFTS at MGM Grand — Two-Story Lofts Above the Las Vegas Strip",
+      "description": "SKYLOFTS at MGM Grand occupies the top two floors of MGM Grand: three two-story loft residences from 1,400 to 6,000 sq ft, with private check-in, a dedicated lounge and 24-hour butler and concierge service."
+    },
+    {
+      "path": "/lofts",
+      "title": "The Lofts — One, Two & Three Bedroom Residences | SKYLOFTS at MGM Grand",
+      "description": "Compare the three SKYLOFTS residences: the 1,400 sq ft One Bedroom Loft, the 3,000 sq ft Two Bedroom Loft and the 6,000 sq ft Three Bedroom Loft, each spanning two floors with vaulted ceilings."
+    },
+    {
+      "path": "/lofts/one-bedroom",
+      "title": "One Bedroom Loft — 1,400 sq ft | SKYLOFTS at MGM Grand",
+      "description": "A two-story, 1,400 sq ft loft with one king bed for up to three guests, floor-to-ceiling windows, an infinity-edge spa tub, an immersion steam shower and 24-hour butler service."
+    },
+    {
+      "path": "/lofts/two-bedroom",
+      "title": "Two Bedroom Loft — 3,000 sq ft | SKYLOFTS at MGM Grand",
+      "description": "A 3,000 sq ft two-story loft with one king and two queen beds for up to seven guests, a den, living room, social area, media room and airport transportation."
+    },
+    {
+      "path": "/lofts/three-bedroom",
+      "title": "Three Bedroom Loft — 6,000 sq ft | SKYLOFTS at MGM Grand",
+      "description": "The largest SKYLOFTS residence: 6,000 sq ft across two storeys with two king and two queen beds for up to nine guests, a media room, butler pantry and airport transportation."
+    },
+    {
+      "path": "/stay",
+      "title": "The Stay — Butler, Concierge & Loft Amenities | SKYLOFTS at MGM Grand",
+      "description": "What is included in a SKYLOFTS stay: private check-in and lounge access, 24-hour butler and concierge service, in-loft amenities and the daily resort fee inclusions."
+    },
+    {
+      "path": "/beyond",
+      "title": "Beyond the Loft — MGM Grand Dining, Pools & Entertainment",
+      "description": "SKYLOFTS sits inside MGM Grand, with more than 20 restaurants, nightlife, entertainment, pools, spa and golf. Here is what is available beyond your loft door."
+    },
+    {
+      "path": "/gallery",
+      "title": "Gallery — Interior Photography | SKYLOFTS at MGM Grand",
+      "description": "A photographic walk through the SKYLOFTS residences and the MGM Grand tower: living rooms, staircases, bedrooms, spa bathrooms and the Las Vegas Strip."
+    },
+    {
+      "path": "/arrival",
+      "title": "Arrival & Contact — 3799 S Las Vegas Blvd | SKYLOFTS at MGM Grand",
+      "description": "Directions to SKYLOFTS at MGM Grand, 3799 South Las Vegas Boulevard, check-in and check-out times, reservation and concierge telephone numbers, and email contacts."
+    },
+    {
+      "path": "/enquire",
+      "title": "Enquire — Plan a Stay or In-Loft Event | SKYLOFTS at MGM Grand",
+      "description": "Send an enquiry about a SKYLOFTS stay, an in-loft event or a dining experience. The form composes an email in your own mail app and clearly discloses what happens next."
+    },
+    {
+      "path": "/credits",
+      "title": "Sources, Credits & Concept Notice | SKYLOFTS at MGM Grand",
+      "description": "Where every fact and photograph on this site came from, plus the concept notice for this proposed website design by KERIFEM Digital Ventures."
+    }
+  ]
+}

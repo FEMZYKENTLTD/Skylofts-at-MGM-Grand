@@ -1,0 +1,41 @@
+# Netlify (alternative deployment target)
+# Same static output as GitHub Pages and Vercel; no functions, no backend.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA fallback. Prerendered routes are served first by Netlify's static file
+# matching; anything unmatched falls back to the app shell.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The concept is a private demonstration; keep previews out of search until the
+# client chooses to launch it.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    X-Robots-Tag = "index, follow"
