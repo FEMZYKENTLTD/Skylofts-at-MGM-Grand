@@ -135,10 +135,15 @@ sourced from the repository copy).
 npm run lint       # ESLint 9 flat config, zero warnings
 npm run typecheck  # tsc project references
 npm run build      # production build
-npm run verify     # route, asset and link verification against dist/
-npm run smoke      # HTTP smoke test of every route + SEO artefact (needs `npm run serve`)
-npm run audit      # renders every route in JSDOM and asserts semantics a11y
+npm run verify     # image manifest, encoded files, routes and links
+npm run smoke      # HTTP sweep of routes, all image formats and SEO artefacts
+npm run audit      # renders every route in JSDOM and asserts semantics and a11y
+npm run gates      # runs all six checks and prints one verdict
 ```
+
+`npm run gates` expects a server on `http://127.0.0.1:4173` (`npm run serve`); pass a port
+to override. It runs typecheck, lint, links, images, smoke and the render audit in order and
+exits non-zero if any of them fails.
 
 `npm run audit` builds an IIFE test bundle from the same source (`vite.audit.config.ts`,
 output in `.audit/`, git-ignored) so the real components execute in JSDOM. It checks:
@@ -151,17 +156,58 @@ output in `.audit/`, git-ignored) so the real components execute in JSDOM. It ch
 - all `tel:`/`mailto:` links are well formed
 - every button is typed
 - the enquiry form blocks empty submission with a visible validation message
+- the header logo and nav are light-toned over a dark hero (no invisible nav)
+- every form control has an accessible name, and `aria-invalid` controls point at their
+  error message
+- radio groups are real fieldsets with real radios, so arrow keys work
+- no control is both rendered and `disabled` (it could not be focused or explained)
+- no text node glues a word onto a following block element in an accessible name
+- every `<picture><source>` carries both `srcset` and `type`
 
-## 6. Deployment
+## 6. Imagery
+
+Photography is delivered by a local pipeline, not a CDN transform:
+
+```bash
+node scripts/build-images.mjs      # needs image-search/ (git-ignored raw sources)
+```
+
+It encodes each of the 20 frames from the largest available native source into AVIF, WebP
+and JPEG at every useful width, writes `public/images/`, prunes stale derivatives, and
+regenerates `src/lib/images.ts` — a typed manifest carrying truthful intrinsic dimensions.
+`scripts/image-sources.json` records each frame's native size.
+
+Three rules are enforced rather than assumed:
+
+1. **Nothing is upscaled.** A width above the native source is never emitted.
+2. **Every derivative is real.** `verify-images` sniffs magic bytes, checks dimensions
+   against the manifest, and probes each URL's HTTP status and content type.
+3. **Small frames stay small.** Frames with modest native widths (`bedroom-double` 568px,
+   `strip-aerial` 600px, `loft-lounge` 760px) are art-directed into small rendered sizes
+   instead of being stretched across the page.
+
+Because the derivatives are committed, a build does not need the raw sources. The manifest
+is generated — never hand-edit `src/lib/images.ts`.
+
+### Format support
+
+AVIF is served as `image/avif` by `scripts/serve.mjs`, `vercel.json` and `netlify.toml`.
+GitHub Pages cannot set response headers, so AVIF there relies on the extension; the JPEG
+fallback inside every `<picture>` covers any client that declines it.
+
+## 7. Deployment
 
 ### Vercel (primary — deployed)
 
-`vercel.json` is included. The project is linked to this repository's `main` branch; pushes
-to `main` deploy to production automatically.
+`vercel.json` is included. The project is linked to this repository, but automatic
+deployments are **disabled** on the project, so a `git push` alone does not redeploy —
+promote a build explicitly (Vercel dashboard, or a deployment created from the branch).
 
 - Production URL: <https://skylofts-at-mgm-grand.vercel.app>
 - Project: `kerifem/skylofts-at-mgm-grand`
 - Node 22+ inferred from `.nvmrc`; build `npm run build`, output `dist`
+- `vercel.json` declares `image/avif` and `image/webp` content types, long-lived caching
+  for `/assets`, week-long caching for `/images`, and hardened response headers
 
 ### GitHub Pages
 
@@ -174,28 +220,32 @@ to `main` deploy to production automatically.
 `netlify.toml` is included: build `npm run build`, publish `dist`, SPA fallback, immutable
 asset caching and security headers.
 
-## 7. Project structure
+## 8. Project structure
 
 ```
 ├── .github/workflows/deploy.yml   GitHub Pages pipeline
 ├── index.html                     App shell + noscript fallback
 ├── netlify.toml · vercel.json     Deployment configuration
-├── public/                        favicons, WebP/JPEG imagery, webmanifest, OG card
+├── public/                        favicons, AVIF/WebP/JPEG imagery, webmanifest, OG card
 ├── scripts/
+│   ├── build-images.mjs           AVIF/WebP/JPEG pipeline + typed manifest emitter
+│   ├── verify-images.mjs          Format, dimension, MIME and no-upscale verification
 │   ├── generate-static.mjs        Per-route prerender, sitemap, robots, icons, OG
-│   ├── verify-links.mjs           Route/asset/link ledger check
-│   ├── smoke.mjs                  HTTP sweep of routes and SEO artefacts
-│   ├── audit.mjs                  JSDOM render + semantic audit
+│   ├── verify-links.mjs           Route, image-key and encoded-file check
+│   ├── smoke.mjs                  HTTP sweep of routes, images and SEO artefacts
+│   ├── audit.mjs                  JSDOM render + semantic and a11y audit
+│   ├── gates.mjs                  Runs every check and reports one verdict
 │   ├── serve.mjs                  Dependency-free static server
+│   ├── image-sources.json         Native frame sizes (emitted by the pipeline)
 │   └── lib/png.mjs                PNG encoder for the brand favicon
 └── src/
     ├── content/                   Typed, sourced business content (single source of truth)
-    ├── components/                Layout, UI primitives, home sections, lightbox
+    ├── components/                Layout, PageHero/NextPage, UI primitives, lightbox
     ├── pages/                     One file per route
-    └── lib/                       Document metadata, scroll reveal
+    └── lib/                       Image manifest (generated), metadata, scroll reveal
 ```
 
-## 8. Content integrity rules
+## 9. Content integrity rules
 
 1. Every fact in `src/content` maps to an entry in `src/content/credits.ts`.
 2. Nothing about rates, staff, founding dates, certifications or availability is invented.
@@ -203,12 +253,21 @@ asset caching and security headers.
    OpenStreetMap; `scripts/verify-links.mjs` enforces the host allow-list.
 4. Photography is of the actual property; full provenance is on `/credits`.
 
-## 9. Known limitations
+## 10. Known limitations
 
 - **No browser screenshots in the build environment.** Chromium could not be installed
-  here (missing NSS system libraries, binary downloads blocked). Rendering was validated via
-  the JSDOM audit, HTTP smoke test, asset verification and a live server, not by pixel
-  comparison. A human pass on real devices before the client presentation is recommended.
+  here (missing NSS system libraries, binary downloads blocked), and outbound access from
+  the build sandbox to `*.vercel.app` is blocked, so the deployed site could not be probed
+  directly from here. Correctness was established through: the JSDOM render audit (which
+  executes the real components and now checks header contrast, form naming, ARIA wiring and
+  accessible-name word glue), the HTTP smoke test against the built output, the image
+  verifier over all 162 derivatives, and Vercel's own route table showing the `image/avif`
+  and `image/webp` content-type rules applied. **A human pass on real devices before the
+  client presentation is still recommended.**
+- **The image library is capped by available native sources.** Only one frame is genuinely
+  large (`hero-loft`, 1900×1066 after encoding); several are 600–760px wide. The layout
+  art-directs those into small rendered sizes, but a commissioned shoot would lift the
+  ceiling considerably.
 - **Photography is sourced from public property and editorial coverage** rather than an MGM
   press kit or commissioned shoot. Image ownership remains with the respective owners; see
   `/credits`.
@@ -217,7 +276,7 @@ asset caching and security headers.
   Maps Embed if a key becomes available.
 - Aggregate ratings are a snapshot taken at build time and will drift.
 
-## 10. Handover
+## 11. Handover
 
 - Repository: `https://github.com/FEMZYKENTLTD/Skylofts-at-MGM-Grand`
 - Live site: `https://skylofts-at-mgm-grand.vercel.app`
