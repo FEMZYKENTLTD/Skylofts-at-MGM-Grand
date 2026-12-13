@@ -6,3 +6,6 @@ image-search
 .DS_Store
 .vite
 *.log
+
+# Intermediate OG text layer, regenerated on every build
+public/og/.og-text.png
