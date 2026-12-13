@@ -7,13 +7,11 @@ export function ClosingCta() {
   return (
     <section className="relative isolate overflow-hidden bg-ink-950">
       <Picture
-        src="/images/strip-aerial-1800"
+        image="strip-aerial"
         alt=""
-        width={1800}
-        height={1200}
         sizes="100vw"
         className="absolute inset-0 h-full w-full"
-        imgClassName="h-full w-full object-cover opacity-40"
+        imgClassName="h-full w-full object-cover opacity-45"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-950/40" aria-hidden="true" />
 
@@ -23,7 +21,7 @@ export function ClosingCta() {
             Reserve the view
           </span>
           <h2 className="display-2 mt-6 text-linen-50">
-            The top two floors
+            The top two floors{' '}
             <span className="block italic text-champagne-200">are waiting.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-[0.98rem] leading-relaxed text-linen-100/65">

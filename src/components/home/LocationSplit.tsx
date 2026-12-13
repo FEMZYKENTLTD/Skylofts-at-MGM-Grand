@@ -10,10 +10,7 @@ export function LocationSplit() {
       <div className="shell grid items-stretch gap-0 overflow-hidden rounded-sm border border-linen-200 lg:grid-cols-2">
         <div className="media-zoom order-2 min-h-[340px] lg:order-1">
           <Picture
-            src="/images/tower-exterior-2000"
-            alt="MGM Grand at dusk, its illuminated green tower glowing above the Las Vegas Strip"
-            width={2000}
-            height={1125}
+            image="tower-exterior"
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="block h-full w-full"
             imgClassName="h-full w-full object-cover"

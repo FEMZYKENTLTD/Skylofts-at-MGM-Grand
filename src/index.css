@@ -79,6 +79,12 @@
     border-radius: 2px;
   }
 
+  /* Dark surfaces need a lighter ring to stay visible. */
+  .bg-ink-950 :focus-visible,
+  .bg-ink-900 :focus-visible {
+    outline-color: var(--color-champagne-300);
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -296,6 +302,59 @@
     background-position: right 0.9rem center;
     padding-right: 2.4rem;
   }
+
+
+  /* ---- Editorial detail ------------------------------------ */
+  /* A numbered rule used beside section eyebrows — a printed-page device. */
+  .folio {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ink-300);
+  }
+  .folio::before {
+    content: "";
+    display: block;
+    width: 1.6rem;
+    height: 1px;
+    background-color: var(--color-champagne-400);
+    transform: translateY(-0.18em);
+  }
+
+  /* Drop cap for the first paragraph of a long-form section. */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--color-ink-900);
+  }
+
+  /* Underline that grows from the start rather than replacing the text. */
+  .link-grow {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1px;
+  }
+  .link-grow::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0.28);
+    transform-origin: left;
+    transition: transform 480ms var(--ease-sky);
+  }
+  .link-grow:hover::after { transform: scaleX(1); }
 
   /* ---- Rules & ornaments ---------------------------------- */
   .hairline {

@@ -1,25 +1,30 @@
 import { ArrowUpRight, Car, Clock, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import { Picture } from '../components/Picture';
-import { Cta, Notice, PageIntro } from '../components/ui';
+import { Cta, Notice } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 import { NAP, SITE } from '../content/site';
 
 export default function Arrival() {
   return (
     <>
-      <section className="bg-linen-50 pb-12 pt-32 lg:pb-16 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="Arrival & contact"
-            title={
-              <>
-                Finding us is
-                <span className="block italic text-ink-500">the easy part.</span>
-              </>
-            }
-            lede="SKYLOFTS is inside MGM Grand, on the south end of the Las Vegas Strip. Contacts below are the property’s published channels, reproduced exactly."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Arrival & contact"
+        image="tower-exterior"
+        title={
+          <>
+            Finding us is{' '}
+            <span className="block italic text-champagne-200">the easy part.</span>
+          </>
+        }
+        lede="SKYLOFTS is inside MGM Grand, on the south end of the Las Vegas Strip. Contacts below are the property’s published channels, reproduced exactly."
+        meta={[
+          { label: 'Check-in', value: SITE.checkIn },
+          { label: 'Check-out', value: SITE.checkOut },
+          { label: 'Reservations', value: SITE.phones.reservations.display },
+          { label: 'Concierge', value: SITE.phones.concierge.display },
+        ]}
+      />
 
       <section className="bg-linen-50 pb-20">
         <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -157,10 +162,7 @@ export default function Arrival() {
           <div className="lg:col-span-5">
             <div className="media-zoom overflow-hidden rounded-sm">
               <Picture
-                src="/images/tower-portrait-1200"
-                alt="The MGM Grand tower rising over South Las Vegas Boulevard at dusk"
-                width={1200}
-                height={1500}
+                image="tower-portrait"
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="block aspect-[4/5] w-full"
                 imgClassName="h-full w-full object-cover"
@@ -199,6 +201,13 @@ export default function Arrival() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/enquire"
+        eyebrow="Enquire"
+        title="Compose an email to the property."
+        body="A frontend-only form that opens your own mail app — nothing is sent or stored by this site."
+        image="loft-lounge"
+      />
     </>
   );
 }

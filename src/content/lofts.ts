@@ -1,3 +1,5 @@
+import type { ImageKey } from '../lib/images';
+
 /**
  * LOFTS — verified residence data.
  * Sizes, bed configurations and maximum occupancy are taken verbatim from the
@@ -13,11 +15,12 @@ export type Loft = {
   sqft: number;
   beds: string;
   sleeps: number;
+  headline: string;
   summary: string;
   description: string[];
-  headline: string;
-  images: { src: string; alt: string }[];
-  cover: { src: string; alt: string };
+  /** Ordered gallery; the first frame also becomes the page hero. */
+  gallery: ImageKey[];
+  cover: ImageKey;
   amenities: AmenityGroup[];
   highlights: string[];
   bookUrl: string;
@@ -40,7 +43,13 @@ const ROOM_AMENITIES: AmenityGroup = {
 
 const SERVICE_AMENITIES: AmenityGroup = {
   label: 'Service',
-  items: ['24-hour butler service', '24-hour concierge service', 'Room service', 'Shoe shine service', 'Turndown service'],
+  items: [
+    '24-hour butler service',
+    '24-hour concierge service',
+    'Room service',
+    'Shoe shine service',
+    'Turndown service',
+  ],
 };
 
 export const LOFTS: Loft[] = [
@@ -59,17 +68,8 @@ export const LOFTS: Loft[] = [
       'The lower level holds the living, dining and entertainment space. The bedroom sits above it, reached by the loft’s private staircase, and is served by a bathroom with an infinity edge spa tub, an immersion steam shower and a heated towel rack.',
       'A 24-hour personal butler and concierge are part of the stay, alongside private check-in and access to the SKYLOFTS lounge.',
     ],
-    images: [
-      { src: '/images/loft-living-1600.webp', alt: 'Sunlit SKYLOFTS living room with cream sofas, a glass coffee table and a staircase to the bedroom level' },
-      { src: '/images/bedroom-king-1600.webp', alt: 'King bedroom with a window wall looking over the Las Vegas Strip skyline' },
-      { src: '/images/bath-spa-1600.webp', alt: 'Spa bathroom with a large infinity edge tub, mosaic wall and limestone tiling' },
-      { src: '/images/loft-stair-1600.webp', alt: 'Chrome and glass staircase leading from the living level to the upper bedroom level' },
-      { src: '/images/dining-1600.webp', alt: 'Dining table for six set beside a window overlooking the Las Vegas Strip' },
-    ],
-    cover: {
-      src: '/images/loft-living-900.webp',
-      alt: 'SKYLOFTS One Bedroom Loft living room with Strip-facing windows and a private staircase',
-    },
+    gallery: ['loft-living', 'bedroom-king', 'bath-spa', 'loft-stair', 'dining'],
+    cover: 'loft-living-tall',
     amenities: [ROOM_AMENITIES, SERVICE_AMENITIES],
     highlights: ['Two storeys', 'Floor-to-ceiling windows', 'Infinity edge spa tub', '24-hour butler'],
     bookUrl:
@@ -91,17 +91,8 @@ export const LOFTS: Loft[] = [
       'It sleeps up to seven, with a king bed and two queen beds, and keeps the defining SKYLOFTS architecture: a double-height living volume, vaulted ceilings and a wall of glass facing the Strip.',
       'The residence includes luxury transportation to and from the airport, a 24-hour butler, and the full in-loft amenity list shared by all three lofts.',
     ],
-    images: [
-      { src: '/images/loft-atrium-1800.webp', alt: 'Double-height SKYLOFTS loft photographed from the upper level, looking down over the dining table and checkered floor' },
-      { src: '/images/loft-lounge-1600.webp', alt: 'SKYLOFTS lounge area with a large window wall, cream armchairs and a marble-topped table' },
-      { src: '/images/bedroom-double-800.webp', alt: 'Two queen beds in a SKYLOFTS bedroom with city views at dusk' },
-      { src: '/images/dining-1600.webp', alt: 'Dining table for six with a view of the Las Vegas Strip through floor-to-ceiling windows' },
-      { src: '/images/loft-media-1000.webp', alt: 'Media area with a television, checkered floor and dark lounge seating' },
-    ],
-    cover: {
-      src: '/images/loft-atrium-1200.webp',
-      alt: 'The double-height living level of the SKYLOFTS Two Bedroom Loft',
-    },
+    gallery: ['loft-atrium', 'loft-lounge', 'bedroom-double', 'dining', 'loft-media'],
+    cover: 'loft-atrium-wide',
     amenities: [
       ROOM_AMENITIES,
       { ...SERVICE_AMENITIES, items: [...SERVICE_AMENITIES.items, 'Luxury transportation to and from the airport'] },
@@ -126,24 +117,14 @@ export const LOFTS: Loft[] = [
       'Two king beds and two queen beds sleep up to nine, and the double-height living level gives a party somewhere to gather without ever feeling like a hotel corridor.',
       'Reservations for the Three Bedroom Loft are handled personally by a Luxury Reservations Specialist, and the stay includes luxury transportation to and from the airport.',
     ],
-    images: [
-      { src: '/images/loft-stair-1600.webp', alt: 'Chrome and glass staircase in a two-storey SKYLOFTS residence' },
-      { src: '/images/loft-atrium-1200.webp', alt: 'Double-height loft atrium with a dining table and staircase' },
-      { src: '/images/loft-living-1800.webp', alt: 'Living area with floor-to-ceiling windows in a SKYLOFTS loft' },
-      { src: '/images/dining-1600.webp', alt: 'Long dining table set for a group with views to the Strip' },
-      { src: '/images/bedroom-double-800.webp', alt: 'Queen beds in a SKYLOFTS bedroom' },
-    ],
-    cover: {
-      src: '/images/loft-stair-900.webp',
-      alt: 'The two-storey staircase of the SKYLOFTS Three Bedroom Loft',
-    },
+    gallery: ['loft-atrium-wide', 'loft-living', 'bedroom-king', 'bedroom-double', 'dining'],
+    cover: 'loft-atrium-wide',
     amenities: [
       ROOM_AMENITIES,
       { ...SERVICE_AMENITIES, items: [...SERVICE_AMENITIES.items, 'Luxury transportation to and from the airport'] },
     ],
     highlights: ['Three bedrooms', 'Butler pantry', 'Sleeps up to 9', 'Specialist reservations'],
-    bookUrl:
-      'https://mgmgrand.mgmresorts.com/en/hotel/skylofts-three-bedroom-loft.html',
+    bookUrl: 'https://mgmgrand.mgmresorts.com/en/hotel/skylofts-three-bedroom-loft.html',
     officialUrl: 'https://mgmgrand.mgmresorts.com/en/hotel/skylofts-three-bedroom-loft.html',
   },
 ];

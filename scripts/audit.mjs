@@ -144,6 +144,83 @@ for (const meta of ROUTES_META) {
     if (!/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}/i.test(anchor.getAttribute('href'))) fail(meta.path, `malformed mailto: ${anchor.getAttribute('href')}`);
   }
 
+
+  /* Every form control needs an accessible name, and any control marked
+     aria-invalid must point at the message that explains why. */
+  const controls = [...document.querySelectorAll('input:not([type="hidden"]), select, textarea')];
+  for (const control of controls) {
+    const id = control.getAttribute('id');
+    const named =
+      (id && document.querySelector(`label[for="${id}"]`)) ||
+      control.closest('label') ||
+      control.getAttribute('aria-label') ||
+      control.getAttribute('aria-labelledby');
+    if (!named) fail(meta.path, `form control without an accessible name: ${control.outerHTML.slice(0, 90)}`);
+    if (control.getAttribute('aria-invalid') === 'true') {
+      const described = control.getAttribute('aria-describedby');
+      if (!described) fail(meta.path, `aria-invalid control is not described: #${id ?? '(no id)'}`);
+      else if (!document.getElementById(described))
+        fail(meta.path, `aria-describedby points at a missing element: #${described}`);
+    }
+  }
+
+  /* A radio group must be a real fieldset with real radios, so arrow keys work. */
+  const radioGroups = [...document.querySelectorAll('[role="radiogroup"]')];
+  for (const group of radioGroups) {
+    if (group.querySelector('input[type="radio"]')) continue;
+    fail(meta.path, 'hand-rolled radiogroup without real radio inputs — arrow keys will not work');
+  }
+
+  /* No control may be both present and disabled: it cannot be focused or explained. */
+  for (const control of [...document.querySelectorAll('button[disabled], input[disabled]')]) {
+    fail(meta.path, `disabled control cannot be focused or explained: ${control.outerHTML.slice(0, 80)}`);
+  }
+
+  /* The header sits on a dark photographic hero on every page but 404, so its
+     own text must be in the light treatment. A dark-on-dark logo or nav is
+     invisible — a defect no route check or typecheck would ever catch. */
+  const header = document.querySelector('header');
+  if (header && meta.path !== '/404') {
+    const logoSpan = header.querySelector('a[aria-label*="home"] span.font-display');
+    const navLink = header.querySelector('nav a[href^="/"]');
+    const darkText = /\btext-ink-(?:950|900|700|600|500)\b/;
+    for (const [name, el] of [['logo', logoSpan?.parentElement], ['nav', navLink]]) {
+      if (!el) continue;
+      const cls = el.className;
+      if (typeof cls === 'string' && darkText.test(cls)) {
+        fail(meta.path, `${name} uses dark ink over a dark hero — invisible until scroll`);
+      }
+    }
+  }
+
+  /* Accessible names must not glue words across a block boundary.
+     e.g. <h1>Every loft is a house<span class="block">in the sky</span></h1>
+     reads as "a housein the sky" to a screen reader. The structural rule: a
+     text node that does not end in whitespace, immediately followed by a
+     block-level element, has lost its word space. */
+  for (const heading of document.querySelectorAll('h1, h2, h3')) {
+    const kids = [...heading.childNodes];
+    for (let i = 0; i < kids.length - 1; i += 1) {
+      const current = kids[i];
+      const next = kids[i + 1];
+      if (current.nodeType !== 3 || next.nodeType !== 1) continue;
+      const endsOpen = !/\s$/.test(current.textContent ?? '');
+      const isBlock = /(^|\s)(block|flex|grid)(\s|$)/.test(next.className ?? '');
+      if (endsOpen && isBlock) {
+        fail(meta.path, `heading glues a word before a block span: "${(heading.textContent ?? '').replace(/\s+/g, ' ').slice(0, 56)}"`);
+      }
+    }
+  }
+
+  /* <picture> sources must describe real files at real widths. */
+  for (const source of document.querySelectorAll('picture source')) {
+    const srcset = source.getAttribute('srcset') ?? '';
+    if (!srcset.trim()) fail(meta.path, 'empty srcset on a <source>');
+    const type = source.getAttribute('type');
+    if (!type) fail(meta.path, '<source> without a type attribute');
+    if (!/image\/(avif|webp)/.test(type ?? '')) fail(meta.path, `unexpected source type ${type}`);
+  }
+
   /* Buttons: every one must be typed and either clickable or have an action. */
   for (const button of document.querySelectorAll('button')) {
     if (!button.getAttribute('type')) fail(meta.path, `button without type attribute: "${button.textContent?.trim().slice(0, 32)}"`);

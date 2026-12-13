@@ -36,10 +36,7 @@ export function LoftPreview() {
             >
               <div className="media-zoom relative overflow-hidden">
                 <Picture
-                  src={loft.cover.src.replace('.webp', '')}
-                  alt={loft.cover.alt}
-                  width={900}
-                  height={1125}
+                  image={loft.cover}
                   sizes="(min-width: 768px) 30vw, 100vw"
                   className="block aspect-[4/5] w-full"
                   imgClassName="h-full w-full object-cover"

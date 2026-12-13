@@ -13,6 +13,24 @@
   ],
   "headers": [
     {
+      "source": "/(.*)\\.avif",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/avif"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.webp",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/webp"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {

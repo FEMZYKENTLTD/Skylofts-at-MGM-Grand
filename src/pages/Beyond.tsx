@@ -1,26 +1,31 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Picture } from '../components/Picture';
-import { Cta, ExternalCta, Notice, PageIntro } from '../components/ui';
+import { Cta, ExternalCta, Notice } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 import { BEYOND, NEIGHBOURHOOD } from '../content/beyond';
 import { NAP, SITE } from '../content/site';
 
 export default function Beyond() {
   return (
     <>
-      <section className="bg-linen-50 pb-14 pt-32 lg:pb-16 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="Beyond the loft"
-            title={
-              <>
-                A residence above
-                <span className="block italic text-ink-500">a city of its own.</span>
-              </>
-            }
-            lede="SKYLOFTS sits inside MGM Grand. Beyond the loft door, the resort runs to more than twenty restaurants, nightlife, entertainment, pools, spa and golf — and the Strip begins at the porte-cochère."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Beyond the loft"
+        image="tower-exterior"
+        title={
+          <>
+            A residence above{' '}
+            <span className="block italic text-champagne-200">a city of its own.</span>
+          </>
+        }
+        lede="SKYLOFTS sits inside MGM Grand. Beyond the loft door, the resort runs to more than twenty restaurants, nightlife, entertainment, pools, spa and golf — and the Strip begins at the porte-cochère."
+        meta={[
+          { label: 'Restaurants', value: '20+' },
+          { label: 'Resort', value: 'MGM Grand' },
+          { label: 'Position', value: 'South Strip' },
+          { label: 'Across from', value: 'New York-New York' },
+        ]}
+      />
 
       <section className="bg-linen-50 pb-20 lg:pb-24">
         <div className="shell space-y-6 lg:space-y-8">
@@ -32,10 +37,7 @@ export default function Beyond() {
             >
               <div className={`media-zoom min-h-[240px] md:min-h-[300px] ${index % 2 === 1 ? 'md:order-2' : ''}`}>
                 <Picture
-                  src={item.image.replace('.webp', '')}
-                  alt={item.imageAlt}
-                  width={1600}
-                  height={900}
+                  image={item.image}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="block h-full w-full"
                   imgClassName="h-full w-full object-cover"
@@ -95,12 +97,9 @@ export default function Beyond() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-sm">
               <Picture
-                src="/images/strip-aerial-1800"
-                alt="An aerial view of the Las Vegas Strip at sunset"
-                width={1800}
-                height={1200}
+                image="strip-aerial"
                 sizes="(min-width: 1024px) 46vw, 100vw"
-                className="block aspect-[4/3] w-full"
+                className="block aspect-[3/2] w-full"
                 imgClassName="h-full w-full object-cover"
               />
             </div>
@@ -121,6 +120,13 @@ export default function Beyond() {
           </Notice>
         </div>
       </section>
+      <NextPage
+        to="/gallery"
+        eyebrow="Gallery"
+        title="The residences, in their own light."
+        body="Interiors, baths, the tower and the Strip it rises above — select any frame to view it full-size."
+        image="bath-spa"
+      />
     </>
   );
 }

@@ -8,6 +8,13 @@ const base = process.env.VITE_BASE ?? '/';
 export default defineConfig({
   base,
   plugins: [react(), tailwindcss()],
+  server: {
+    // Allow tunnelled preview hosts (e.g. *.e2b.app) without pinning a name.
+    allowedHosts: ['.e2b.app', '.arena.ai', 'localhost'],
+  },
+  preview: {
+    allowedHosts: ['.e2b.app', '.arena.ai', 'localhost'],
+  },
   build: {
     target: 'es2022',
     cssMinify: 'lightningcss',

@@ -35,45 +35,60 @@ for (const route of routes) {
   if (!(await exists(file))) failures.push(`route missing prerender: ${route.path}`);
 }
 
-/* 2. Assets referenced by src/ must exist in public/. */
+/* 2. Every image key the app references must exist in the generated manifest.
+   The app now imports typed keys from src/lib/images.ts, so a raw path scan
+   would find nothing — validate against the manifest instead. */
 const collect = async (dir) => {
   const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...(await collect(full)));
-    else if (/\.(tsx?|json)$/.test(entry.name)) out.push(full);
+    else if (/\.(tsx?|json)$/.test(entry.name) && !entry.name.endsWith('images.ts')) out.push(full);
   }
   return out;
 };
 
 const sourceFiles = await collect(join(root, 'src'));
-const assetRefs = new Set();
+const manifestSource = await readFile(join(root, 'src/lib/images.ts'), 'utf8');
+const manifestKeys = new Set([...manifestSource.matchAll(/^\s{2}'([a-z0-9-]+)':/gm)].map((m) => m[1]));
+
 const routeRefs = new Set();
 const externalRefs = new Set();
+const referencedKeys = new Set();
 
 for (const file of sourceFiles) {
   const text = await readFile(file, 'utf8');
-  for (const match of text.matchAll(/['"`](\/images\/[^'"`?\s]+)['"`]/g)) {
-    // Dynamic suffixes (e.g. `${src}.webp`) are validated via their literal base below.
-    if (!match[1].includes('$')) assetRefs.add(match[1]);
+  for (const m of text.matchAll(/to="(\/[a-z-]*(?:\/[a-z-]+)?)"/g)) routeRefs.add(m[1]);
+  for (const m of text.matchAll(/href="(https?:\/\/[^"]+)"/g)) externalRefs.add(m[1]);
+  // <Picture image="key" /> and image: 'key' in content files
+  for (const m of text.matchAll(/image="([a-z0-9-]+)"/g)) referencedKeys.add(m[1]);
+  for (const m of text.matchAll(/image: '([a-z0-9-]+)'/g)) referencedKeys.add(m[1]);
+  for (const m of text.matchAll(/cover: '([a-z0-9-]+)'/g)) referencedKeys.add(m[1]);
+  for (const m of text.matchAll(/gallery: \[([^\]]+)\]/g)) {
+    for (const k of m[1].matchAll(/'([a-z0-9-]+)'/g)) referencedKeys.add(k[1]);
   }
-  for (const match of text.matchAll(/src="(\/images\/[^"]+)"/g)) assetRefs.add(match[1]);
-  for (const match of text.matchAll(/to="(\/[a-z-]*(?:\/[a-z-]+)?)"/g)) routeRefs.add(match[1]);
-  for (const match of text.matchAll(/href="(https?:\/\/[^"]+)"/g)) externalRefs.add(match[1]);
+}
+
+for (const key of referencedKeys) {
+  if (!manifestKeys.has(key)) failures.push(`image key used in code but missing from the manifest: ${key}`);
 }
 
 const publicImages = new Set(await readdir(join(publicDir, 'images')));
-
-/** Resolve "/images/foo-1600.webp" to the on-disk pair foo-1600.{webp,jpg}. */
-for (const ref of assetRefs) {
-  if (ref.startsWith('/og/') || ref.includes('${')) continue;
-  const name = ref.replace('/images/', '');
-  const base = name.replace(/\.(webp|jpg)$/, '');
-  // Content may name a base path ("/images/foo-1600") or a full file; both must
-  // resolve to a WebP/JPEG pair so <picture> fallbacks never 404.
-  if (!publicImages.has(`${base}.webp`)) failures.push(`asset missing webp: ${ref}`);
-  if (!publicImages.has(`${base}.jpg`)) failures.push(`asset missing jpg: ${ref}`);
+let manifestFileCount = 0;
+for (const [, key, width, height, sizeList] of manifestSource.matchAll(
+  /'([a-z0-9-]+)':\s*\{[^}]*?width:\s*(\d+),\s*height:\s*(\d+),\s*sizes:\s*\[([^\]]+)\]/g,
+)) {
+  const widths = [...sizeList.matchAll(/w:\s*(\d+)/g)].map((m) => Number(m[1]));
+  if (widths[0] !== Number(width)) failures.push(`${key}: manifest width ${width} is not the widest size`);
+  for (const w of widths) {
+    for (const ext of ['avif', 'webp', 'jpg']) {
+      manifestFileCount += 1;
+      if (!publicImages.has(`${key}-${w}.${ext}`)) failures.push(`missing encoded file: ${key}-${w}.${ext}`);
+    }
+  }
 }
+
+console.log(`  ${referencedKeys.size} image keys referenced · ${manifestFileCount} encoded files present`);
 
 /* 3. Internal Link targets must match a declared route (allowing :slug). */
 const declared = new Set(routes.map((r) => r.path));
@@ -111,7 +126,7 @@ for (const required of ['sitemap.xml', 'robots.txt', 'favicon.svg', 'site.webman
 if (!(await exists(join(dist, 'og/skylofts-og.jpg')))) notes.push('og card not generated (no ImageMagick in build env)');
 
 const rel = relative(root, dist);
-console.log(`\nVerified ${routes.length} routes, ${assetRefs.size} image references in ${rel}/`);
+console.log(`\nVerified ${routes.length} routes and ${manifestFileCount} image files in ${rel}/`);
 if (notes.length) console.log('\nNotes:\n' + notes.map((n) => `  · ${n}`).join('\n'));
 
 if (failures.length) {

@@ -1,25 +1,23 @@
 import { ArrowUpRight, ExternalLink, Info } from 'lucide-react';
-import { PageIntro } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 import { OMISSIONS, PHOTO_NOTE, SOURCES } from '../content/credits';
 import { project } from '../content/site';
 
 export default function Credits() {
   return (
     <>
-      <section className="bg-linen-50 pb-12 pt-32 lg:pb-16 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="Sources, credits & concept notice"
-            title={
-              <>
-                Every claim has
-                <span className="block italic text-ink-500">a paper trail.</span>
-              </>
-            }
-            lede="This site was built from a single verified source: the property’s Google Maps listing, followed by its own official pages. Here is exactly what came from where — and what was deliberately left out."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Sources, credits & concept notice"
+        image="tower-portrait"
+        title={
+          <>
+            Every claim has{' '}
+            <span className="block italic text-champagne-200">a paper trail.</span>
+          </>
+        }
+        lede="This site was built from a single verified source: the property’s Google Maps listing, followed by its own official pages. Here is exactly what came from where — and what was deliberately left out."
+      />
 
       <section className="bg-linen-50 pb-16">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -111,6 +109,13 @@ export default function Credits() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/"
+        eyebrow="Home"
+        title="Back to the top two floors."
+        body="Return to the introduction, the three residences and the closing enquiry."
+        image="hero-loft"
+      />
     </>
   );
 }

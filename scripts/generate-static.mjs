@@ -85,7 +85,7 @@ try {
   ], { maxBuffer: 1 << 26 });
 
   await run('convert', [
-    join(publicDir, 'images/hero-loft-1600.jpg'),
+    join(publicDir, 'images/hero-loft-1900.jpg'),
     '-resize', '1200x630^',
     '-gravity', 'center',
     '-extent', '1200x630',

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ClipboardCheck, Mail, ShieldCheck, Smartphone } from 'lucide-react';
-import { PageIntro, Notice } from '../components/ui';
+import { Notice } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 import { LOFTS } from '../content/lofts';
 import { SITE } from '../content/site';
 
@@ -82,6 +84,10 @@ export default function Enquire() {
   const isMobile = typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
   const copyComposed = async () => {
+    if (!isValid) {
+      setTouched(true);
+      return;
+    }
     const text = `To: ${SITE.enquiry.destination}\nSubject: ${subject}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -94,20 +100,17 @@ export default function Enquire() {
 
   return (
     <>
-      <section className="bg-linen-50 pb-10 pt-32 lg:pb-14 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="Enquire"
-            title={
-              <>
-                Tell us what
-                <span className="block italic text-ink-500">you have in mind.</span>
-              </>
-            }
-            lede="This page prepares an email for you to send yourself. It does not submit, store or transmit anything — and it will tell you plainly what to expect."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Enquire"
+        image="loft-living-tall"
+        title={
+          <>
+            Tell us what{' '}
+            <span className="block italic text-champagne-200">you have in mind.</span>
+          </>
+        }
+        lede="This page prepares an email for you to send yourself. It does not submit, store or transmit anything — and it will tell you plainly what to expect."
+      />
 
       <section className="bg-linen-50 pb-20 lg:pb-28">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -125,35 +128,48 @@ export default function Enquire() {
                 <span className="brass-dot" aria-hidden="true" />
                 <span className="eyebrow">What is this about?</span>
               </div>
-              <div className="mt-5 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Enquiry type">
-                {KINDS.map((kind) => (
-                  <button
-                    key={kind.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={form.kind === kind.id}
-                    onClick={() => setForm((current) => ({ ...current, kind: kind.id }))}
-                    className={`rounded-sm border p-4 text-left transition-colors ${
-                      form.kind === kind.id
-                        ? 'border-ink-950 bg-ink-950 text-linen-50'
-                        : 'border-linen-300 bg-transparent text-ink-700 hover:border-ink-400'
-                    }`}
-                  >
-                    <span className="block text-[0.78rem] font-semibold">{kind.label}</span>
-                    <span
-                      className={`mt-1.5 block text-[0.68rem] leading-snug ${
-                        form.kind === kind.id ? 'text-linen-100/60' : 'text-ink-400'
-                      }`}
-                    >
-                      {kind.hint}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              <fieldset className="mt-5">
+                <legend className="sr-only">Enquiry type</legend>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {KINDS.map((kind) => {
+                    const active = form.kind === kind.id;
+                    return (
+                      <label
+                        key={kind.id}
+                        className={`cursor-pointer rounded-sm border p-4 text-left transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-champagne-500 has-[:focus-visible]:ring-offset-2 ${
+                          active
+                            ? 'border-ink-950 bg-ink-950 text-linen-50'
+                            : 'border-linen-300 bg-transparent text-ink-700 hover:border-ink-400'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="enquiry-kind"
+                          value={kind.id}
+                          checked={active}
+                          onChange={() => setForm((current) => ({ ...current, kind: kind.id }))}
+                          className="sr-only"
+                        />
+                        <span className="block text-[0.78rem] font-semibold">{kind.label}</span>
+                        <span
+                          className={`mt-1.5 block text-[0.68rem] leading-snug ${
+                            active ? 'text-linen-100/60' : 'text-ink-400'
+                          }`}
+                        >
+                          {kind.hint}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                <Field label="Your name" required error={touched ? errors.name : undefined}>
+                <Field id="name" label="Your name" required error={touched ? errors.name : undefined}>
                   <input
+                    id="name"
+                    aria-invalid={touched && Boolean(errors.name)}
+                    aria-describedby={touched && errors.name ? 'name-error' : undefined}
                     type="text"
                     value={form.name}
                     onChange={update('name')}
@@ -162,8 +178,11 @@ export default function Enquire() {
                     placeholder="Alex Morgan"
                   />
                 </Field>
-                <Field label="Email" required error={touched ? errors.email : undefined}>
+                <Field id="email" label="Email" required error={touched ? errors.email : undefined}>
                   <input
+                    id="email"
+                    aria-invalid={touched && Boolean(errors.email)}
+                    aria-describedby={touched && errors.email ? 'email-error' : undefined}
                     type="email"
                     value={form.email}
                     onChange={update('email')}
@@ -173,8 +192,9 @@ export default function Enquire() {
                     placeholder="alex@example.com"
                   />
                 </Field>
-                <Field label="Phone (optional)">
+                <Field id="phone" label="Phone (optional)">
                   <input
+                    id="phone"
                     type="tel"
                     value={form.phone}
                     onChange={update('phone')}
@@ -186,8 +206,9 @@ export default function Enquire() {
                 </Field>
 
                 {form.kind === 'stay' && (
-                  <Field label="Preferred dates (optional)">
+                  <Field id="dates" label="Preferred dates (optional)">
                     <input
+                      id="dates"
                       type="text"
                       value={form.dates}
                       onChange={update('dates')}
@@ -198,8 +219,8 @@ export default function Enquire() {
                 )}
 
                 {form.kind === 'stay' && (
-                  <Field label="Guests">
-                    <select value={form.guests} onChange={update('guests')} className="form-input">
+                  <Field id="guests" label="Guests">
+                    <select id="guests" value={form.guests} onChange={update('guests')} className="form-input">
                       {Array.from({ length: 9 }).map((_, i) => (
                         <option key={i} value={String(i + 1)}>
                           {i + 1} {i === 0 ? 'guest' : 'guests'}
@@ -210,8 +231,8 @@ export default function Enquire() {
                 )}
 
                 {form.kind === 'stay' && (
-                  <Field label="Residence preference">
-                    <select value={form.loft} onChange={update('loft')} className="form-input">
+                  <Field id="loft" label="Residence preference">
+                    <select id="loft" value={form.loft} onChange={update('loft')} className="form-input">
                       <option>No preference yet</option>
                       {LOFTS.map((loft) => (
                         <option key={loft.slug}>{loft.name}</option>
@@ -222,10 +243,18 @@ export default function Enquire() {
               </div>
 
               <div className="mt-5">
-                <Field label="Your message" required={form.kind !== 'general'} error={touched ? errors.message : undefined}>
+                <Field
+                  id="message"
+                  label="Your message"
+                  required={form.kind !== 'general'}
+                  error={touched ? errors.message : undefined}
+                >
                   <textarea
+                    id="message"
                     value={form.message}
                     onChange={update('message')}
+                    aria-invalid={touched && Boolean(errors.message)}
+                    aria-describedby={touched && errors.message ? 'message-error' : undefined}
                     rows={5}
                     className="form-input resize-y"
                     placeholder="Occasion, timing, anything the concierge should know…"
@@ -238,12 +267,7 @@ export default function Enquire() {
                   Compose the email
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
                 </button>
-                <button
-                  type="button"
-                  onClick={copyComposed}
-                  className="btn btn-ghost-dark"
-                  disabled={!isValid}
-                >
+                <button type="button" onClick={copyComposed} className="btn btn-ghost-dark">
                   <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
                   {copied ? 'Copied' : 'Copy the text instead'}
                 </button>
@@ -322,31 +346,44 @@ export default function Enquire() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/credits"
+        eyebrow="Sources"
+        title="Where every fact and photograph came from."
+        body="The claim trail behind this concept, including what was deliberately left out."
+        image="tower-portrait"
+      />
     </>
   );
 }
 
 function Field({
+  id,
   label,
   children,
   required = false,
   error,
 }: {
+  id: string;
   label: string;
   children: React.ReactNode;
   required?: boolean;
   error?: string;
 }) {
   return (
-    <label className="block">
+    <div className="block">
       <span className="flex items-baseline justify-between gap-3">
-        <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
+        <label htmlFor={id} className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
           {label}
           {required && <span className="ml-1 text-oxblood-500">*</span>}
-        </span>
-        {error && <span className="text-[0.66rem] text-oxblood-600">{error}</span>}
+        </label>
+        {error && (
+          <span id={`${id}-error`} className="text-[0.66rem] text-oxblood-600">
+            {error}
+          </span>
+        )}
       </span>
       <span className="mt-2 block">{children}</span>
-    </label>
+    </div>
   );
 }

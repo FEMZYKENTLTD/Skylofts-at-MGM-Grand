@@ -5,6 +5,7 @@ import { LOFTS, getLoft } from '../content/lofts';
 import { Picture } from '../components/Picture';
 import { Lightbox } from '../components/Lightbox';
 import { Cta, ExternalCta, Notice } from '../components/ui';
+import { NextPage } from '../components/NextPage';
 import { SITE } from '../content/site';
 import NotFound from './NotFound';
 
@@ -16,20 +17,17 @@ export default function LoftDetail() {
   if (!loft) return <NotFound />;
 
   const others = LOFTS.filter((item) => item.slug !== loft.slug);
-  const images = loft.images.map((image) => ({ src: image.src.replace('.webp', ''), alt: image.alt }));
+  const images = loft.gallery.map((image) => ({ image, caption: undefined }));
 
   return (
     <>
       <section className="relative isolate overflow-hidden bg-ink-950 pt-[74px] lg:pt-[86px]">
         <Picture
-          src={loft.images[0]?.src.replace('.webp', '') ?? loft.cover.src}
-          alt={loft.images[0]?.alt ?? loft.cover.alt}
-          width={1800}
-          height={1013}
+          image={loft.cover}
           priority
           sizes="100vw"
           className="absolute inset-0 h-full w-full"
-          imgClassName="h-full w-full object-cover opacity-70"
+          imgClassName="h-full w-full object-cover opacity-65"
           position="center 55%"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/35" aria-hidden="true" />
@@ -160,9 +158,9 @@ export default function LoftDetail() {
             </span>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-            {loft.images.map((image, i) => (
+            {loft.gallery.map((image, i) => (
               <button
-                key={image.src + i}
+                key={image + i}
                 type="button"
                 onClick={() => setLightbox(i)}
                 className={`media-zoom group relative block overflow-hidden rounded-sm bg-linen-200 ${
@@ -170,16 +168,13 @@ export default function LoftDetail() {
                 }`}
               >
                 <Picture
-                  src={image.src.replace('.webp', '')}
-                  alt={image.alt}
-                  width={1600}
-                  height={1067}
+                  image={image}
                   sizes="(min-width: 1024px) 33vw, 50vw"
                   className="h-full w-full"
                   imgClassName="h-full w-full object-cover"
                 />
                 <span className="absolute inset-0 bg-ink-950/0 transition-colors duration-500 group-hover:bg-ink-950/15" aria-hidden="true" />
-                <span className="sr-only">Enlarge: {image.alt}</span>
+                <span className="sr-only">Enlarge photograph</span>
               </button>
             ))}
           </div>
@@ -204,10 +199,7 @@ export default function LoftDetail() {
                 className="card card-hover group flex items-center gap-5 overflow-hidden p-4"
               >
                 <Picture
-                  src={other.cover.src.replace('.webp', '')}
-                  alt={other.cover.alt}
-                  width={320}
-                  height={320}
+                  image={other.cover}
                   sizes="140px"
                   className="block aspect-square w-28 shrink-0 overflow-hidden rounded-sm sm:w-32"
                   imgClassName="h-full w-full object-cover"
@@ -226,6 +218,13 @@ export default function LoftDetail() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/stay"
+        eyebrow="The Stay"
+        title="What comes with the residence."
+        body="Private check-in, a 24-hour butler, concierge before arrival and the full in-loft amenity list."
+        image="loft-lounge"
+      />
     </>
   );
 }

@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, BedDouble, Building2, Ruler, Users } from 'lucide-react';
 import { LOFTS } from '../content/lofts';
 import { Picture } from '../components/Picture';
-import { PageIntro, Notice, SectionHeading } from '../components/ui';
+import { Notice, SectionHeading } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 
 const compareRows = [
   { key: 'sqft', label: 'Interior size', icon: Ruler },
@@ -14,20 +16,23 @@ const compareRows = [
 export default function Lofts() {
   return (
     <>
-      <section className="bg-linen-50 pb-16 pt-32 lg:pb-20 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="The residences"
-            title={
-              <>
-                Every loft is a house
-                <span className="block italic text-ink-500">in the sky.</span>
-              </>
-            }
-            lede="Three two-storey residences, from 1,400 to 6,000 square feet. Same architecture, same service, a different number of people around the table."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The residences"
+        image="loft-atrium"
+        title={
+          <>
+            Every loft is a house{' '}
+            <span className="block italic text-champagne-200">in the sky.</span>
+          </>
+        }
+        lede="Three two-storey residences, from 1,400 to 6,000 square feet. Same architecture, same service, a different number of people around the table."
+        meta={[
+          { label: 'Smallest', value: '1,400 sq ft' },
+          { label: 'Largest', value: '6,000 sq ft' },
+          { label: 'Levels', value: 'Two' },
+          { label: 'Service', value: '24-hour butler' },
+        ]}
+      />
 
       <section className="bg-linen-50 pb-4">
         <div className="shell">
@@ -37,10 +42,7 @@ export default function Lofts() {
                 <div className={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
                   <Link to={`/lofts/${loft.slug}`} className="media-zoom group block overflow-hidden rounded-sm">
                     <Picture
-                      src={loft.cover.src.replace('.webp', '')}
-                      alt={loft.cover.alt}
-                      width={900}
-                      height={675}
+                      image={loft.cover}
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="block aspect-[4/3] w-full"
                       imgClassName="h-full w-full object-cover"
@@ -175,6 +177,13 @@ export default function Lofts() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/stay"
+        eyebrow="The Stay"
+        title="Private check-in, a butler on call, a concierge who works before you land."
+        body="What is included in a SKYLOFTS stay, and the full amenity list for every residence."
+        image="loft-lounge"
+      />
     </>
   );
 }

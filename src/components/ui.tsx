@@ -2,30 +2,6 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
-/** A page-level eyebrow + display headline + lede. */
-export function PageIntro({
-  eyebrow,
-  title,
-  lede,
-  align = 'left',
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  lede?: ReactNode;
-  align?: 'left' | 'center';
-}) {
-  return (
-    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      <div className={`flex items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
-        <span className="brass-dot" aria-hidden="true" />
-        <span className="eyebrow">{eyebrow}</span>
-      </div>
-      <h1 className="display-2 mt-5 text-ink-950">{title}</h1>
-      {lede && <p className="lede mt-6">{lede}</p>}
-    </div>
-  );
-}
-
 export function SectionHeading({
   eyebrow,
   title,

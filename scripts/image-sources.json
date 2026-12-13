@@ -1,0 +1,112 @@
+{
+  "hero-loft": {
+    "w": 2000,
+    "h": 1333,
+    "ratio": "16/9"
+  },
+  "hero-loft-tall": {
+    "w": 2000,
+    "h": 1333,
+    "ratio": "4/5"
+  },
+  "lounge-dark": {
+    "w": 4000,
+    "h": 3000,
+    "ratio": "16/9"
+  },
+  "lounge-dark-tall": {
+    "w": 4000,
+    "h": 3000,
+    "ratio": "3/4"
+  },
+  "loft-atrium": {
+    "w": 2000,
+    "h": 1453,
+    "ratio": "3/2"
+  },
+  "loft-atrium-wide": {
+    "w": 2000,
+    "h": 1453,
+    "ratio": "16/9"
+  },
+  "loft-stair": {
+    "w": 1200,
+    "h": 750,
+    "ratio": "16/10"
+  },
+  "loft-stair-tall": {
+    "w": 1200,
+    "h": 750,
+    "ratio": "3/4"
+  },
+  "loft-living": {
+    "w": 2000,
+    "h": 1333,
+    "ratio": "3/2"
+  },
+  "loft-living-wide": {
+    "w": 2000,
+    "h": 1333,
+    "ratio": "16/9"
+  },
+  "loft-living-tall": {
+    "w": 2000,
+    "h": 1333,
+    "ratio": "3/4"
+  },
+  "loft-lounge": {
+    "w": 760,
+    "h": 425,
+    "ratio": "3/2"
+  },
+  "bedroom-king": {
+    "w": 1024,
+    "h": 768,
+    "ratio": "4/3"
+  },
+  "bedroom-double": {
+    "w": 568,
+    "h": 379,
+    "ratio": "3/2"
+  },
+  "bath-spa": {
+    "w": 2000,
+    "h": 1438,
+    "ratio": "4/3"
+  },
+  "bath-spa-portrait": {
+    "w": 2000,
+    "h": 1438,
+    "ratio": "3/4"
+  },
+  "bath-tub": {
+    "w": 1200,
+    "h": 526,
+    "ratio": "2/1"
+  },
+  "dining": {
+    "w": 1200,
+    "h": 666,
+    "ratio": "16/9"
+  },
+  "loft-media": {
+    "w": 1000,
+    "h": 733,
+    "ratio": "4/3"
+  },
+  "tower-exterior": {
+    "w": 5628,
+    "h": 3700,
+    "ratio": "16/9"
+  },
+  "tower-portrait": {
+    "w": 5628,
+    "h": 3700,
+    "ratio": "4/5"
+  },
+  "strip-aerial": {
+    "w": 600,
+    "h": 400,
+    "ratio": "3/2"
+  }
+}

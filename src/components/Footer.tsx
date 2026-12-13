@@ -3,25 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { NAP, SITE, project } from '../content/site';
 
-const COLUMNS = [
-  {
-    title: 'The Hotel',
-    links: [
-      { to: '/lofts', label: 'The Lofts' },
-      { to: '/stay', label: 'The Stay' },
-      { to: '/beyond', label: 'Beyond the Loft' },
-      { to: '/gallery', label: 'Gallery' },
-    ],
-  },
-  {
-    title: 'Visiting',
-    links: [
-      { to: '/arrival', label: 'Arrival & Contact' },
-      { to: '/enquire', label: 'Enquire' },
-      { to: '/credits', label: 'Sources & Credits' },
-    ],
-  },
-];
+import { FOOTER_COLUMNS } from '../content/nav';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -42,7 +24,7 @@ export function Footer() {
             </div>
           </div>
 
-          {COLUMNS.map((column) => (
+          {FOOTER_COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title} className="md:col-span-2">
               <h2 className="text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-champagne-300">
                 {column.title}

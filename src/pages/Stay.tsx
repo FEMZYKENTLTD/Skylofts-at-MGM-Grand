@@ -1,6 +1,8 @@
 import { Check, Info, Sparkles } from 'lucide-react';
 import { Picture } from '../components/Picture';
-import { Cta, ExternalCta, Notice, PageIntro, SectionHeading } from '../components/ui';
+import { Cta, ExternalCta, Notice, SectionHeading } from '../components/ui';
+import { PageHero } from '../components/PageHero';
+import { NextPage } from '../components/NextPage';
 import {
   CONCIERGE_STEPS,
   HOUSE_NOTES,
@@ -14,30 +16,30 @@ import { SITE } from '../content/site';
 export default function Stay() {
   return (
     <>
-      <section className="bg-linen-50 pb-14 pt-32 lg:pb-20 lg:pt-40">
-        <div className="shell">
-          <PageIntro
-            eyebrow="The stay"
-            title={
-              <>
-                What is included
-                <span className="block italic text-ink-500">is the point.</span>
-              </>
-            }
-            lede="A SKYLOFTS stay is not a room with add-ons. Private check-in, a 24-hour butler and a concierge who works before you arrive are part of the arrangement — alongside the contents of the loft itself."
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The stay"
+        image="loft-living"
+        title={
+          <>
+            What is included{' '}
+            <span className="block italic text-champagne-200">is the point.</span>
+          </>
+        }
+        lede="A SKYLOFTS stay is not a room with add-ons. Private check-in, a 24-hour butler and a concierge who works before you arrive are part of the arrangement — alongside the contents of the loft itself."
+        meta={[
+          { label: 'Check-in', value: SITE.checkIn },
+          { label: 'Check-out', value: SITE.checkOut },
+          { label: 'Butler', value: '24 hours' },
+          { label: 'Concierge', value: 'Confirmed guests' },
+        ]}
+      />
 
       <section className="bg-linen-50 pb-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="media-zoom overflow-hidden rounded-sm">
               <Picture
-                src="/images/loft-lounge-1600"
-                alt="A quiet lounge with cream armchairs inside a SKYLOFTS residence"
-                width={1600}
-                height={1067}
+                image="loft-lounge"
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="block aspect-[4/3] w-full"
                 imgClassName="h-full w-full object-cover"
@@ -128,29 +130,20 @@ export default function Stay() {
           <div className="lg:col-span-7">
             <div className="grid gap-4 sm:grid-cols-2">
               <Picture
-                src="/images/bath-spa-1600"
-                alt="A spa bathroom with a deep tub and mosaic wall"
-                width={1600}
-                height={1200}
+                image="bath-spa-portrait"
                 sizes="(min-width: 640px) 30vw, 50vw"
                 className="block aspect-[3/4] overflow-hidden rounded-sm"
                 imgClassName="h-full w-full object-cover"
               />
               <div className="space-y-4">
                 <Picture
-                  src="/images/bedroom-king-1600"
-                  alt="A king bedroom with Strip views"
-                  width={1600}
-                  height={1200}
+                  image="bedroom-king"
                   sizes="(min-width: 640px) 30vw, 50vw"
                   className="block aspect-square overflow-hidden rounded-sm"
                   imgClassName="h-full w-full object-cover"
                 />
                 <Picture
-                  src="/images/bath-tub-1200"
-                  alt="An infinity edge spa tub in a SKYLOFTS bathroom"
-                  width={1200}
-                  height={600}
+                  image="bath-tub"
                   sizes="(min-width: 640px) 30vw, 50vw"
                   className="block aspect-[2/1] overflow-hidden rounded-sm"
                   imgClassName="h-full w-full object-cover"
@@ -238,6 +231,13 @@ export default function Stay() {
           </div>
         </div>
       </section>
+      <NextPage
+        to="/beyond"
+        eyebrow="Beyond"
+        title="More than twenty restaurants, the clubs, the shows, the pools."
+        body="What sits outside the loft door, inside MGM Grand and along the Strip."
+        image="dining"
+      />
     </>
   );
 }

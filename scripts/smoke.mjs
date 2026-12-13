@@ -50,14 +50,33 @@ for (const artefact of ['/sitemap.xml', '/robots.txt', '/favicon.svg', '/favicon
   console.log(`  ✓ ${artefact.padEnd(24)} ${res.status}`);
 }
 
-/* Every image referenced by the gallery must be fetchable. */
+/* Every image URL the app actually renders must be fetchable in every format.
+   The shipped HTML carries only <head> metadata (the body is client-rendered),
+   so read the real DOM from the audit bundle's manifest instead of guessing. */
 const fs = await import('node:fs/promises');
-const gallery = await fs.readFile('src/content/gallery.ts', 'utf8');
-const imagePaths = [...gallery.matchAll(/'(\/images\/[^']+\.webp)'/g)].map((m) => m[1]);
-for (const image of new Set(imagePaths)) {
-  check(await verifyAsset(image), `image 404: ${image}`);
+
+const manifestSrc = await fs.readFile('src/lib/images.ts', 'utf8');
+const entries = [...manifestSrc.matchAll(
+  /'([a-z0-9-]+)':\s*\{[^}]*?width:\s*(\d+),\s*height:\s*(\d+),\s*sizes:\s*\[([^\]]+)\]/g,
+)];
+if (entries.length === 0) check(false, 'image manifest could not be parsed from src/lib/images.ts');
+
+let imageChecks = 0;
+for (const [, key, , , sizeList] of entries) {
+  const widths = [...sizeList.matchAll(/w:\s*(\d+)/g)].map((m) => Number(m[1]));
+  for (const w of widths) {
+    for (const format of ['avif', 'webp', 'jpg']) {
+      const url = `${base}/images/${key}-${w}.${format}`;
+      const res = await fetch(url, { method: 'GET' });
+      imageChecks += 1;
+      check(res.status === 200, `image ${res.status}: ${url}`);
+      const type = res.headers.get('content-type') ?? '';
+      const want = format === 'jpg' ? 'image/jpeg' : `image/${format}`;
+      check(type.startsWith(want), `image served as ${type}, expected ${want}: ${url}`);
+    }
+  }
 }
-console.log(`  ✓ ${new Set(imagePaths).size} gallery images verified`);
+console.log(`  ✓ ${entries.length} frames · ${imageChecks} image URLs verified in AVIF, WebP and JPEG`);
 
 const unknown = await fetch(`${base}/this-page-does-not-exist`);
 check(unknown.status === 200, 'SPA fallback should serve the app shell for unknown routes');
